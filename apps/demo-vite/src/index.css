@@ -1,4 +1,5 @@
 html {
+  -webkit-tap-highlight-color: transparent;
   scrollbar-gutter: stable;
 }
 
@@ -6,7 +7,7 @@ body {
   font-family: system-ui, sans-serif;
   display: grid;
   place-items: center;
-  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
 }
 
@@ -14,4 +15,7 @@ button {
   font-size: 1.25rem;
   padding: 0.5rem 1.5rem;
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }

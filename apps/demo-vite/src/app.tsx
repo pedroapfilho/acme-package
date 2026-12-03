@@ -13,7 +13,7 @@ const App = () => {
         }}
         type="button"
       >
-        count is {count}
+        count is {count.toLocaleString()}
       </button>
     </main>
   );
