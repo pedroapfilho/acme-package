@@ -86,14 +86,25 @@ const CopyMarkdownButton = ({ markdownUrl }: Pick<PageActionsProps, "markdownUrl
   };
 
   return (
-    <Button disabled={isPending} onClick={handleClick} size="sm" variant="secondary">
+    <Button
+      className="pointer-coarse:h-9"
+      disabled={isPending}
+      onClick={handleClick}
+      size="sm"
+      variant="secondary"
+    >
       {status === "copied" ? (
         <Check className="text-muted-foreground" />
       ) : (
         <Copy className="text-muted-foreground" />
       )}
-      <span aria-live="polite">
-        {status === "failed" ? "Copy failed. Try again" : "Copy Markdown"}
+      <span className="grid text-start">
+        <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+          Copy Markdown
+        </span>
+        <span aria-live="polite" className="col-start-1 row-start-1">
+          {status === "failed" ? "Copy failed" : "Copy Markdown"}
+        </span>
       </span>
     </Button>
   );
@@ -110,14 +121,16 @@ const OpenPopover = ({ markdownUrl, pageUrl, sourceUrl }: PageActionsProps) => {
 
   return (
     <Popover>
-      <PopoverTrigger render={<Button size="sm" variant="secondary" />}>
+      <PopoverTrigger
+        render={<Button className="pointer-coarse:h-9" size="sm" variant="secondary" />}
+      >
         Open
         <ChevronDown className="text-muted-foreground size-3.5" />
       </PopoverTrigger>
       <PopoverContent className="flex flex-col">
         {links.map((link) => (
           <a
-            className="hover:text-accent-foreground hover:bg-accent inline-flex items-center gap-2 rounded-lg p-2 text-sm [&_svg]:size-4"
+            className="hover:text-accent-foreground hover:bg-accent active:text-accent-foreground active:bg-accent inline-flex items-center gap-2 rounded-lg p-2 text-sm pointer-coarse:py-3 [&_svg]:size-4"
             href={link.href}
             key={link.href}
             rel="noreferrer noopener"
