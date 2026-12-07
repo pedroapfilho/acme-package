@@ -9,12 +9,29 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@view-transition {
-  navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="popover-content"] {
+    --tw-enter-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+  }
 }
 
 html {
   scrollbar-gutter: stable;
+}
+
+:is(a, button) {
+  touch-action: manipulation;
 }
 
 button[data-toc-popover-trigger] {
@@ -105,4 +122,12 @@ button[data-toc-popover-trigger] {
     linear-gradient(color-mix(in oklch, var(--border) 50%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in oklch, var(--border) 50%, transparent) 1px, transparent 1px);
   background-size: 2rem 2rem;
+}
+
+#nd-page {
+  overflow-wrap: break-word;
+}
+
+#nd-page :is(h1, h2, h3, h4, h5, h6) > a {
+  min-width: 0;
 }

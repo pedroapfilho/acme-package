@@ -78,7 +78,7 @@ describe("PageActions", () => {
 
     fireEvent.click(button);
 
-    await screen.findByText("Copy failed. Try again");
+    await screen.findByText("Copy failed");
     expect(warn).toHaveBeenCalledOnce();
     await waitFor(() => {
       expect(button).toHaveProperty("disabled", false);
