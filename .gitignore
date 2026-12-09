@@ -31,7 +31,8 @@ test-results/
 .idea/
 
 # claude code local
-.claude/
+.claude/settings.local.json
+.claude/worktrees/
 
 # CI selection and execution reports
 .ci-results/
